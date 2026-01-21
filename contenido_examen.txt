@@ -1,0 +1,80 @@
+
+================================================================================
+PÁGINA 1
+================================================================================
+EJEMPLO DE EXAMEN PRÁCTIC O  
+Fundamentos de Redes Neuronales (Basado en Informe Grupo 3)  
+ENUNCIADO  
+Crear una Neurona Artificial Manual , según el informe del Grupo 3, un Perceptrón realiza 
+una suma ponderada de sus entradas y aplica una función de activación.  
+Escribe un script en Python (sin usar librerías externas como NumPy)  que simule una 
+neurona para decidir si un estudiante aprueba o no.  
+Datos de Entrada  
+# Entradas: [Nota Tareas, Nota Examen, Asistencia]  
+estudiantes = [  
+    [8, 9, 10],  # Estudiante A  
+    [5, 4, 6],   # Estudiante B  
+    [9, 9, 4],   # Estudiante C 
+] 
+ 
+Pesos de la neurona (Importancia de cada entrada)  
+Tareas valen 30%, Examen 50%, Asistencia 20%  
+pesos = [0.3, 0.5, 0.2]  
+Sesgo (Bias): Ajuste final  
+bias = -6.0 # Umbral negativo para exigir un mínimo de nota  
+Requerimientos:  
+1. Crea una función activacion(z)  que retorne 1 si z >= 0  y 0 si z < 0  (Función 
+Escalón).  
+2. Recorre la lista de estudiantes. Para cada uno, calcula la Suma Ponderada  (Z 
+= x_1w_1 + x_2w_2 + ... + b ). Tienes que usar bucles para multiplicar cada 
+nota por su peso.  
+3. Imprime "Aprobado" o "Reprobado" para cada estudiante.  
+SOLUCIÓN Y EXPLICACIÓN  
+import  math  
+# --- DATOS --- 
+estudiantes = [  
+    [8, 9, 10],  
+    [5, 4, 6],    
+    [9, 9, 4]     
+] 
+pesos = [ 0.3, 0.5, 0.2] 
+bias = -6.0  
+ 
+# --- LÓGICA --- 
+def funcion_escalon (z): 
+    # Lógica de decisión simple (Grupo 3)  
+
+================================================================================
+PÁGINA 2
+================================================================================
+    if z >= 0: 
+        return  1 # Aprobado  
+    else: 
+        return  0 # Reprobado  
+ 
+print( "--- RESULTADOS DEL PERCEPTRÓN ---") 
+ 
+for i, estudiante in enumerate (estudiantes):  
+    # 1. CALCULO DE LA SUMA PONDERADA  
+    # se multiplica pos[0] con pos[0], pos[1] con pos[1]...  
+    suma_ponderada = 0 
+     
+    # Usamos zip para iterar dos listas a la vez (notas y pesos)  
+    # Si no saben usar zip, pueden usar un for j in range(len(pesos))  
+    for nota, peso in zip(estudiante, pesos):  
+        suma_ponderada += nota * peso  
+     
+    # 2. AGREGAR EL BIAS  
+    z = suma_ponderada + bias  
+     
+    # 3. ACTIVACIÓN  
+    resultado = funcion_escalon(z)  
+     
+    estado = "APROBADO"  if resultado == 1 else "REPROBADO"  
+    print( f"Estudiante {i+1} (Score: {z:.2f}): {estado} ") 
+ 
+ 
+Razonamiento,  tiene que crear una variable acumuladora (suma_ponderada = 0), abrir 
+un bucle, y entender que el Bias se suma fuera del bucle de multiplicación. Si falla en 
+la indentación o en la lógica de suma, la neurona no funciona.  
+ 
